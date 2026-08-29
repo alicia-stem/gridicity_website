@@ -10,20 +10,36 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-  <!-- Google Consent Mode v2 defaults: denied until the visitor opts in.
-       Must run before gtag.js is injected (see the consent script at the end of <body>). -->
+  <!-- Google Analytics (G-LHWK5L13BY) with Consent Mode v2.
+       Analytics is on by default; it stays off for visitors who have declined
+       via the cookie notice (see the consent script at the end of <body>). -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-      analytics_storage: 'denied',
-      functionality_storage: 'granted',
-      security_storage: 'granted',
-      wait_for_update: 500
-    });
+    (function () {
+      var GA_ID = 'G-LHWK5L13BY';
+      var choice = null;
+      try { choice = localStorage.getItem('gridicity_analytics_consent'); } catch (e) {}
+      var declined = choice === 'denied';
+
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: declined ? 'denied' : 'granted',
+        functionality_storage: 'granted',
+        security_storage: 'granted'
+      });
+
+      if (declined) { window['ga-disable-' + GA_ID] = true; return; }
+
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -520,6 +536,7 @@
       font-size: 0.875rem; line-height: 1.65;
       color: var(--fg-55); margin-bottom: 1.25rem;
     }
+    .cookie-banner a { color: var(--green); text-decoration: underline; }
     .cookie-banner__actions { display: flex; gap: 0.625rem; flex-wrap: wrap; }
     .cookie-banner .btn { padding: 0.75rem 1.25rem; font-size: 0.75rem; }
     .footer__bottom-links { display: flex; align-items: center; gap: 1.25rem; }
@@ -802,6 +819,7 @@
     <div class="footer__bottom">
       <span>© 2026 Gridicity Ltd · Company No. 14250321 (England &amp; Wales)</span>
       <div class="footer__bottom-links">
+        <a href="privacy.html">Privacy</a>
         <button type="button" class="footer__linkbtn" id="cookie-settings">Cookie settings</button>
         <a href="#contact">Get in touch</a>
       </div>
@@ -812,9 +830,9 @@
        aria-label="Cookie consent" data-open="false">
     <h4>Cookies</h4>
     <p>
-      We would like to use Google Analytics to understand how visitors use this site. It sets
-      cookies in your browser, so we only load it if you say yes. Declining changes nothing
-      about how the site works.
+      We use cookies to understand how visitors use this site so we can improve it. You can
+      decline at any time — it changes nothing else about how the site works. See our
+      <a href="privacy.html">Privacy&nbsp;Policy</a>.
     </p>
     <div class="cookie-banner__actions">
       <button type="button" class="btn btn--green" data-consent="accept">Accept</button>
@@ -876,53 +894,70 @@
       });
     }
 
-    /* ─── Cookie consent + Google Analytics ─── */
+    /* ─── Cookie notice + Google Analytics opt-out ─── */
     (function () {
       const GA_ID = 'G-LHWK5L13BY';
       const KEY = 'gridicity_analytics_consent';
       const banner = document.getElementById('cookie-banner');
       if (!banner) return;
-      let gaLoaded = false;
 
-      // localStorage throws in some privacy modes; a failed read just re-asks.
+      // localStorage throws in some privacy modes; a failed read just re-shows the notice.
       function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
       function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      function setOpen(open) { banner.dataset.open = open ? 'true' : 'false'; }
 
-      function loadAnalytics() {
+      let gaLoaded = !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+
+      // Re-enables analytics for someone who declined earlier and has changed their mind,
+      // where the head script deliberately skipped loading the tag.
+      function enableAnalytics() {
+        window['ga-disable-' + GA_ID] = false;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
         if (gaLoaded) return;
         gaLoaded = true;
+        gtag('js', new Date());
+        gtag('config', GA_ID);
         const s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
         document.head.appendChild(s);
-        gtag('js', new Date());
-        gtag('config', GA_ID);
       }
 
-      function setOpen(open) { banner.dataset.open = open ? 'true' : 'false'; }
+      // The tag is already running by the time this executes, so opting out has to switch it
+      // off and clear the cookies it set, not merely avoid loading it.
+      function disableAnalytics() {
+        window['ga-disable-' + GA_ID] = true;
+        gtag('consent', 'update', { analytics_storage: 'denied' });
+        const host = location.hostname;
+        const scopes = ['', host, '.' + host];
+        const parts = host.split('.');
+        if (parts.length > 2) scopes.push('.' + parts.slice(-2).join('.'));
+        document.cookie.split(';').forEach(function (entry) {
+          const name = entry.split('=')[0].trim();
+          if (!/^(_ga|_gid)/.test(name)) return;
+          scopes.forEach(function (scope) {
+            document.cookie = name + '=; path=/; max-age=0' + (scope ? '; domain=' + scope : '');
+          });
+        });
+      }
 
       banner.querySelector('[data-consent="accept"]').addEventListener('click', function () {
-        gtag('consent', 'update', { analytics_storage: 'granted' });
         write('granted');
-        loadAnalytics();
+        enableAnalytics();
         setOpen(false);
       });
 
       banner.querySelector('[data-consent="decline"]').addEventListener('click', function () {
         write('denied');
+        disableAnalytics();
         setOpen(false);
       });
 
       const settings = document.getElementById('cookie-settings');
       if (settings) settings.addEventListener('click', function () { setOpen(true); });
 
-      const choice = read();
-      if (choice === 'granted') {
-        gtag('consent', 'update', { analytics_storage: 'granted' });
-        loadAnalytics();
-      } else if (choice !== 'denied') {
-        setOpen(true);
-      }
+      // Arriving from the privacy page's "Cookie settings" link reopens the notice.
+      if (!read() || location.hash === '#cookies') setOpen(true);
     })();
   </script>
 
