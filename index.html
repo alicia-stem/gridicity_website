@@ -9,6 +9,38 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Google Analytics (G-LHWK5L13BY) with Consent Mode v2.
+       Analytics is on by default; it stays off for visitors who have declined
+       via the cookie notice (see the consent script at the end of <body>). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    (function () {
+      var GA_ID = 'G-LHWK5L13BY';
+      var choice = null;
+      try { choice = localStorage.getItem('gridicity_analytics_consent'); } catch (e) {}
+      var declined = choice === 'denied';
+
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: declined ? 'denied' : 'granted',
+        functionality_storage: 'granted',
+        security_storage: 'granted'
+      });
+
+      if (declined) { window['ga-disable-' + GA_ID] = true; return; }
+
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;700&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
@@ -481,6 +513,43 @@
       .hero { padding: 6rem 1rem 3rem; }
       .footer__inner { grid-template-columns: 1fr; gap: 2rem; }
     }
+
+    /* ─── Cookie consent ─── */
+    .cookie-banner {
+      display: none;
+      position: fixed; z-index: 200;
+      left: 1.25rem; bottom: 1.25rem; right: 1.25rem;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow-md);
+      padding: 1.5rem;
+    }
+    .cookie-banner[data-open="true"] { display: block; }
+    .cookie-banner h4 {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--fg); margin-bottom: 0.625rem;
+    }
+    .cookie-banner p {
+      font-size: 0.875rem; line-height: 1.65;
+      color: var(--fg-55); margin-bottom: 1.25rem;
+    }
+    .cookie-banner a { color: var(--green); text-decoration: underline; }
+    .cookie-banner__actions { display: flex; gap: 0.625rem; flex-wrap: wrap; }
+    .cookie-banner .btn { padding: 0.75rem 1.25rem; font-size: 0.75rem; }
+    .footer__bottom-links { display: flex; align-items: center; gap: 1.25rem; }
+    .footer__linkbtn {
+      background: none; border: none; padding: 0; cursor: pointer;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem;
+      color: rgba(255,255,255,0.6); transition: color 0.15s;
+    }
+    .footer__linkbtn:hover { color: #a1f4c8; }
+    @media (max-width: 480px) {
+      .cookie-banner { padding: 1.25rem; }
+      .cookie-banner__actions .btn { flex: 1 1 auto; justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -749,10 +818,27 @@
     </div>
     <div class="footer__bottom">
       <span>© 2026 Gridicity Ltd · Company No. 14250321 (England &amp; Wales)</span>
-      <a href="#contact">Get in touch</a>
+      <div class="footer__bottom-links">
+        <a href="privacy.html">Privacy</a>
+        <button type="button" class="footer__linkbtn" id="cookie-settings">Cookie settings</button>
+        <a href="#contact">Get in touch</a>
+      </div>
     </div>
   </footer>
 
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite"
+       aria-label="Cookie consent" data-open="false">
+    <h4>Cookies</h4>
+    <p>
+      We use cookies to understand how visitors use this site so we can improve it. You can
+      decline at any time — it changes nothing else about how the site works. See our
+      <a href="privacy.html">Privacy&nbsp;Policy</a>.
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--green" data-consent="accept">Accept</button>
+      <button type="button" class="btn btn--outline" data-consent="decline">Decline</button>
+    </div>
+  </div>
 
   <script>
     function toggleMobileNav() {
@@ -807,6 +893,72 @@
         }
       });
     }
+
+    /* ─── Cookie notice + Google Analytics opt-out ─── */
+    (function () {
+      const GA_ID = 'G-LHWK5L13BY';
+      const KEY = 'gridicity_analytics_consent';
+      const banner = document.getElementById('cookie-banner');
+      if (!banner) return;
+
+      // localStorage throws in some privacy modes; a failed read just re-shows the notice.
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      function setOpen(open) { banner.dataset.open = open ? 'true' : 'false'; }
+
+      let gaLoaded = !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+
+      // Re-enables analytics for someone who declined earlier and has changed their mind,
+      // where the head script deliberately skipped loading the tag.
+      function enableAnalytics() {
+        window['ga-disable-' + GA_ID] = false;
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+        if (gaLoaded) return;
+        gaLoaded = true;
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+      }
+
+      // The tag is already running by the time this executes, so opting out has to switch it
+      // off and clear the cookies it set, not merely avoid loading it.
+      function disableAnalytics() {
+        window['ga-disable-' + GA_ID] = true;
+        gtag('consent', 'update', { analytics_storage: 'denied' });
+        const host = location.hostname;
+        const scopes = ['', host, '.' + host];
+        const parts = host.split('.');
+        if (parts.length > 2) scopes.push('.' + parts.slice(-2).join('.'));
+        document.cookie.split(';').forEach(function (entry) {
+          const name = entry.split('=')[0].trim();
+          if (!/^(_ga|_gid)/.test(name)) return;
+          scopes.forEach(function (scope) {
+            document.cookie = name + '=; path=/; max-age=0' + (scope ? '; domain=' + scope : '');
+          });
+        });
+      }
+
+      banner.querySelector('[data-consent="accept"]').addEventListener('click', function () {
+        write('granted');
+        enableAnalytics();
+        setOpen(false);
+      });
+
+      banner.querySelector('[data-consent="decline"]').addEventListener('click', function () {
+        write('denied');
+        disableAnalytics();
+        setOpen(false);
+      });
+
+      const settings = document.getElementById('cookie-settings');
+      if (settings) settings.addEventListener('click', function () { setOpen(true); });
+
+      // Arriving from the privacy page's "Cookie settings" link reopens the notice.
+      if (!read() || location.hash === '#cookies') setOpen(true);
+    })();
   </script>
 
 </body>
