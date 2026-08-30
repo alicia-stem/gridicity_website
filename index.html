@@ -514,31 +514,44 @@
       .footer__inner { grid-template-columns: 1fr; gap: 2rem; }
     }
 
-    /* ─── Cookie consent ─── */
+    /* ─── Cookie notice ─── */
     .cookie-banner {
       display: none;
       position: fixed; z-index: 200;
-      left: 1.25rem; bottom: 1.25rem; right: 1.25rem;
-      max-width: 460px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-card);
-      box-shadow: var(--shadow-md);
-      padding: 1.5rem;
+      left: 0; right: 0; bottom: 0;
+      background: #edefee;
+      border-top: 1px solid rgba(0,0,0,0.10);
     }
     .cookie-banner[data-open="true"] { display: block; }
-    .cookie-banner h4 {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.6875rem;
-      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--fg); margin-bottom: 0.625rem;
+    .cookie-banner__inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 0.75rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem 1.5rem; flex-wrap: wrap;
     }
     .cookie-banner p {
-      font-size: 0.875rem; line-height: 1.65;
-      color: var(--fg-55); margin-bottom: 1.25rem;
+      /* 0.70 alpha, not --fg-55, so small text clears 4.5:1 against the grey. */
+      font-size: 0.75rem; line-height: 1.5;
+      color: rgba(14,28,23,0.70); margin: 0;
+      flex: 1 1 20rem; min-width: 0;
     }
-    .cookie-banner a { color: var(--green); text-decoration: underline; }
-    .cookie-banner__actions { display: flex; gap: 0.625rem; flex-wrap: wrap; }
-    .cookie-banner .btn { padding: 0.75rem 1.25rem; font-size: 0.75rem; }
+    .cookie-banner a { color: inherit; text-decoration: underline; }
+    .cookie-banner a:hover { color: var(--green); }
+    .cookie-banner__actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+    .cookie-banner__btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: 0.6875rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.5rem 1.125rem; border-radius: 8px;
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .cookie-banner__btn--accept { background: var(--dark); color: #fff; }
+    .cookie-banner__btn--accept:hover { background: var(--dark-hover); }
+    .cookie-banner__btn--decline {
+      background: transparent; color: rgba(14,28,23,0.70); border-color: rgba(0,0,0,0.18);
+    }
+    .cookie-banner__btn--decline:hover { border-color: rgba(0,0,0,0.35); color: var(--fg); }
     .footer__bottom-links { display: flex; align-items: center; gap: 1.25rem; }
     .footer__linkbtn {
       background: none; border: none; padding: 0; cursor: pointer;
@@ -546,9 +559,10 @@
       color: rgba(255,255,255,0.6); transition: color 0.15s;
     }
     .footer__linkbtn:hover { color: #a1f4c8; }
-    @media (max-width: 480px) {
-      .cookie-banner { padding: 1.25rem; }
-      .cookie-banner__actions .btn { flex: 1 1 auto; justify-content: center; }
+    @media (max-width: 680px) {
+      .cookie-banner__inner { padding: 0.75rem 1.25rem; }
+      .cookie-banner__actions { width: 100%; }
+      .cookie-banner__btn { flex: 1 1 auto; }
     }
   </style>
 </head>
@@ -827,17 +841,18 @@
   </footer>
 
   <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite"
-       aria-label="Cookie consent" data-open="false">
-    <h4>Cookies</h4>
-    <p>
-      We use cookies to understand how visitors use this site so we can improve it. You can
-      decline at any time — it changes nothing else about how the site works. See our
-      <a href="privacy.html">Privacy&nbsp;Policy</a>.
-    </p>
-    <div class="cookie-banner__actions">
-      <button type="button" class="btn btn--green" data-consent="accept">Accept</button>
-      <button type="button" class="btn btn--outline" data-consent="decline">Decline</button>
+       aria-label="Cookie notice" data-open="false">
+    <div class="cookie-banner__inner">
+      <p>
+        We use cookies to understand how visitors use this site so we can improve it. You can
+        decline at any time. See our <a href="privacy.html">Privacy&nbsp;Policy</a>.
+      </p>
+      <div class="cookie-banner__actions">
+        <button type="button" class="cookie-banner__btn cookie-banner__btn--accept" data-consent="accept">Accept</button>
+        <button type="button" class="cookie-banner__btn cookie-banner__btn--decline" data-consent="decline">Decline</button>
+      </div>
     </div>
+  </div>
   </div>
 
   <script>
