@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Gridicity is an independent advisory for fleet electrification and EV charging. Data-driven, AI-assisted analysis and practical recommendations. We do not sell hardware, software, or energy contracts, so the advice is unbiased." />
-  <title>Gridicity – Independent Fleet Electrification &amp; EV Charging Advisory</title>
+  <meta name="description" content="Independent advice on fleet electrification, charging infrastructure and grid connections. Explore Great Britain’s electricity projects and compare fleet costs with Gridicity’s free tools." />
+  <title>Gridicity | Fleet electrification, charging and grid connections</title>
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
@@ -196,7 +196,7 @@
       margin-bottom: 1.5rem;
     }
     .hero__title {
-      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-size: clamp(2rem, 3.75vw, 2.95rem);
       font-weight: 600; color: var(--fg);
       letter-spacing: -0.02em; margin-bottom: 1.25rem;
     }
@@ -387,30 +387,44 @@
     }
     .btn--cta-white:hover { background: #f0fdf4; }
 
-    /* ─── TCO feature ─── */
-    .tco-feature {
-      background: linear-gradient(135deg, #116c4a 0%, #1b4332 100%);
-      border-radius: var(--r-card);
-      padding: 3.5rem 2rem; text-align: center;
+    /* Free tools */
+    .nav-tool {
+      display:inline-flex; align-items:center; justify-content:center; gap:0.4rem;
+      font: 400 .89rem 'Poppins', sans-serif; white-space:nowrap;
+      padding:.5rem .78rem; border:1px solid #bfd9cc; border-radius:9px;
+      color:var(--green); background:#f5fbf7;
     }
-    .tco-feature__eyebrow {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; color: rgba(161,244,200,0.85); margin-bottom: 0.75rem;
+    .nav-tool:hover, .tool:hover { border-color:var(--green); background:#eef9f2; }
+    .nav-tool svg { width:17px; height:17px; }
+    .tools { max-width:1100px; margin:2.4rem auto 0; scroll-margin-top:6rem; }
+    .tools h2 { font:700 .76rem 'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.1em; color:var(--green); margin-bottom:.8rem; }
+    .tool-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+    .tool {
+      display:grid; grid-template-columns:32% 1fr auto; gap:1rem; align-items:center;
+      background:white; border:1px solid var(--border); border-radius:16px; padding:1rem;
+      box-shadow:var(--shadow-sm); scroll-margin-top:6rem;
     }
-    .tco-feature h2 { font-size: clamp(1.5rem, 3vw, 2.125rem); color: #fff; letter-spacing: -0.02em; }
-    .tco-feature__sub {
-      font-size: 1rem; color: rgba(255,255,255,0.65); line-height: 1.7;
-      max-width: 540px; margin: 0.875rem auto 2rem;
+    .tool img { width:100%; aspect-ratio:1.58; object-fit:cover; object-position:center top; border-radius:8px; border:1px solid var(--border); }
+    .tool h3 { font:500 1.15rem 'Poppins',sans-serif; color:var(--green); }
+    .tool p { font-size:.92rem; color:#465c52; line-height:1.45; margin-top:.25rem; }
+    .tool .arrow { align-self:start; color:var(--green); font-size:1.35rem; line-height:1; }
+    .nav__links { gap:1.15rem; }
+    @media(min-width:760px) { .features-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:900px) { .tool-pair { grid-template-columns:1fr; gap:.75rem; } }
+    @media(max-width:600px) {
+      .nav__inner { padding:0 .85rem; }
+      .nav__brand { gap:.4rem; }
+      .nav__brand-name { font-size:.96rem; }
+      .nav-tool { font-size:.72rem; padding:.44rem .48rem; }
+      .nav-tool svg { display:none; }
+      .nav__actions { gap:.35rem; }
+      .tool { grid-template-columns:28% 1fr auto; gap:.72rem; padding:.8rem; }
+      .tool h3 { font-size:1rem; }
+      .tool p { font-size:.84rem; }
+      .tool img { aspect-ratio:1.05; }
+      .features-grid { grid-template-columns:1fr; }
     }
-    .tco-feature__shot {
-      max-width: 600px; margin: 0 auto 2rem;
-      border-radius: 12px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.28);
-      transition: transform 0.2s;
-    }
-    .tco-feature__shot:hover { transform: translateY(-2px); }
-    .tco-feature__shot img { display: block; width: 100%; }
+    @media(max-width:405px) { .nav__brand-name { display:none; } }
 
     /* ─── Hero image ─── */
     .hero__img-wrap {
@@ -500,7 +514,6 @@
       .dashboard-section__inner { grid-template-columns: 1fr; }
       .dashboard-section__img { order: -1; }
     }
-    [data-map-link][hidden] { display: none; }
     @media (min-width: 1041px) and (max-width: 1120px) {
       .nav__links { gap: 1rem; }
     }
@@ -588,13 +601,15 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#why">Why Gridicity</a></li>
-          <li hidden data-map-link><a href="https://grid.gridicity.co.uk/" target="_blank" rel="noopener" aria-label="Grid Map (opens in a new tab)">Grid Map</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
       <div class="nav__actions">
-        <a href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener" class="btn btn--green btn--nav">⚡ TCO Calculator</a>
+        <a class="nav-tool" href="https://grid.gridicity.co.uk/" target="_blank" rel="noopener" aria-label="Grid Map (opens in a new tab)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>Grid Map</a>
+        <a class="nav-tool" href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener" aria-label="TCO Calculator (opens in a new tab)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1"/></svg>TCO Calculator</a>
         <a href="#contact" class="btn btn--dark btn--nav nav__cta">Book a call</a>
       </div>
       <button class="nav__hamburger" aria-label="Open menu" onclick="toggleMobileNav()">
@@ -608,12 +623,12 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__inner">
       <div class="hero__text">
-        <div class="hero__eyebrow">Independent Fleet Electrification Advisory</div>
+        <div class="hero__eyebrow">Independent energy advisory</div>
         <h1 class="hero__title" id="hero-title">
-          Independent, data-driven advice on <em>fleet electrification</em> and EV charging
+          <em>Fleet electrification</em> and grid connections
         </h1>
         <p class="hero__sub">
-          From planning your infrastructure to optimising what you already run, we turn your fleet and charging data into clear, practical recommendations you can act on. We work as your independent adviser, focused entirely on what is best for your fleet.
+          We help fleet operators compare costs and plan charging infrastructure. We also help developers and investors use grid connection data to shortlist sites for further study.
         </p>
         <div class="hero__actions">
           <a href="#contact" class="btn btn--dark btn--lg">Book a free consultation</a>
@@ -624,8 +639,22 @@
         <img src="images/hero-ev-fleet.jpg" alt="Fleet of electric vehicles charging at a logistics centre with solar panels and wind turbines" />
       </div>
     </div>
+    <section id="tools" class="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Free tools by Gridicity</h2>
+      <div class="tool-pair">
+        <a class="tool" href="https://grid.gridicity.co.uk/" target="_blank" rel="noopener">
+          <img src="images/grid-map.jpg" alt="" />
+          <div><h3>Grid Map</h3><p>Explore connection sites, contracted capacity and project dates across Great Britain.</p></div>
+          <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+        <a class="tool" id="tco" href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener">
+          <img src="images/tco-calculator.png" alt="" />
+          <div><h3>TCO Calculator</h3><p>Compare the total cost of ownership for electric, petrol and diesel fleets.</p></div>
+          <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+        </a>
+      </div>
+    </section>
   </section>
-
 
   <!-- QUOTE -->
   <div class="quote-band" aria-label="Client testimonial">
@@ -645,14 +674,19 @@
     <div class="container">
       <div class="section-title">
         <p class="section-title__eyebrow">What we do</p>
-        <h2 id="services-title">Advice for every stage of the journey</h2>
-        <p>Three areas of work, mapped to where you are: planning the switch, getting the infrastructure right, and optimising a fleet that is already electric.</p>
+        <h2 id="services-title">How we can help</h2>
+        <p>From choosing vehicles to assessing a potential energy project, we help you understand the costs, constraints and questions to take to your network operator.</p>
       </div>
       <div class="features-grid">
         <div class="card">
+          <div class="card__icon">⚡</div>
+          <h3>Grid connection research</h3>
+          <p>We review existing and proposed connections near a site, including project sizes, technologies and contracted dates. We highlight gaps in the evidence and questions for the network operator, who must confirm any spare capacity.</p>
+        </div>
+        <div class="card">
           <div class="card__icon">🗺️</div>
           <h3>Electrification planning</h3>
-          <p>Which vehicles to switch and when, total cost of ownership against fuel, and what the transition looks like operationally. We give you a clear, evidence-based view before you commit any budget. For a quick first estimate of the numbers, try our free <a href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;">TCO Calculator</a>.</p>
+          <p>We compare vehicle costs, daily mileage and charging opportunities to identify which vehicles to switch first. For an initial estimate, try our free <a href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener" style="color:var(--green);font-weight:600;">TCO Calculator</a>.</p>
         </div>
         <div class="card">
           <div class="card__icon">🔌</div>
@@ -664,24 +698,6 @@
           <h3>Charging analysis and optimisation</h3>
           <p>For fleets already running EVs. We analyse your charging data and tariffs to surface waste and patterns you cannot see from the invoice, then recommend practical operational changes that cut costs. You get clear priorities to act on straight away, with no new software required.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- TCO CALCULATOR -->
-  <section class="section" id="tco" aria-labelledby="tco-title">
-    <div class="container">
-      <div class="tco-feature">
-        <p class="tco-feature__eyebrow">Free tool</p>
-        <h2 id="tco-title">Try our free TCO Calculator</h2>
-        <p class="tco-feature__sub">Model the true cost of switching your fleet to electric against staying on fuel, live as you adjust the numbers. Free to use, with no sign-up required.</p>
-        <div class="tco-feature__shot">
-          <a href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener" aria-label="Open the Fleet TCO Calculator">
-            <img src="images/tco-calculator.png" alt="Gridicity Fleet TCO Calculator showing vehicle type, fuel type and fleet size inputs" />
-          </a>
-        </div>
-        <a href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener" class="btn--cta-white">Try the TCO Calculator →</a>
       </div>
     </div>
   </section>
@@ -699,22 +715,22 @@
         <div class="step">
           <div class="step__num">01</div>
           <h3>Free intro call</h3>
-          <p>A friendly conversation about your fleet, where you are now, and what you want to achieve. It is free, and you will come away with useful pointers either way.</p>
+          <p>Tell us about your fleet, site or planned development and the decision you need to make.</p>
         </div>
         <div class="step">
           <div class="step__num">02</div>
           <h3>Share your data</h3>
-          <p>Charging records, tariffs, and fleet schedules. Whatever you have to hand is enough to get started.</p>
+          <p>Share what you have, from fleet schedules and tariffs to potential locations and power requirements.</p>
         </div>
         <div class="step">
           <div class="step__num">03</div>
           <h3>Analysis</h3>
-          <p>We run the numbers with AI-assisted, data-driven analysis, testing your data against the options that matter for your operation.</p>
+          <p>We compare options using your figures, published network information and the operating conditions that matter to you.</p>
         </div>
         <div class="step">
           <div class="step__num">04</div>
           <h3>Clear report and recommendations</h3>
-          <p>A concise report you can act on, written for the people who make the decisions. Practical steps and priorities, not a research paper, with optional follow-up support if you would like a hand putting them into practice.</p>
+          <p>We explain the findings, what remains uncertain and what to check before committing to a site or investment.</p>
         </div>
       </div>
     </div>
@@ -732,12 +748,12 @@
         <div class="card">
           <div class="card__icon">🎯</div>
           <h3>Genuinely independent</h3>
-          <p>Our advice answers to you and you alone. We are free to recommend whatever genuinely works best for your fleet, and that independence is the whole point.</p>
+          <p>We do not sell hardware, software or energy contracts. Our recommendations are based on your project and priorities.</p>
         </div>
         <div class="card">
           <div class="card__icon">📈</div>
-          <h3>Data-driven and AI-assisted</h3>
-          <p>We work from your actual charging data, tariffs, and schedules, using AI-assisted analysis to reach specific findings quickly.</p>
+          <h3>Evidence you can check</h3>
+          <p>We explain where each figure comes from and which assumptions could change the result.</p>
         </div>
         <div class="card">
           <div class="card__icon">🛠️</div>
@@ -763,7 +779,7 @@
       <div>
         <p class="dashboard-section__eyebrow">About</p>
         <h2>Meet the founder</h2>
-        <p>Gridicity is run by me, Alicia Blatiak. I founded it to give fleets independent, data-driven advice on going electric, free of any vendor agenda.</p>
+        <p>I’m Alicia Blatiak, an electrical engineer and the founder of Gridicity. I work across transport and power systems, helping teams plan electric fleets, charging infrastructure and grid connections.</p>
         <p>I hold a PhD in Vehicle-to-Grid (V2G) technology from Imperial College London and an MPhil from the University of Cambridge, and I have worked on transportation and energy systems at DNV GL and the International Renewable Energy Agency. That research background sits behind every recommendation: rigorous analysis, clear evidence, and practical answers you can act on.</p>
       </div>
     </div>
@@ -776,7 +792,7 @@
       <div class="cta-inner">
         <div class="cta-inner__text">
           <h2 id="cta-title">Book a free consultation or send a query</h2>
-          <p>Tell us where you are in the transition and we will give you honest, practical advice on whether we can help and what that would look like.</p>
+          <p>Tell us about your fleet, charging needs or proposed connection. We’ll explain how we can help.</p>
         </div>
         <div class="contact-form-wrap">
           <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
@@ -794,7 +810,7 @@
               <input type="email" name="email" required placeholder="you@company.co.uk" />
             </label>
             <label>Message <span class="contact-form__opt">(optional)</span>
-              <textarea name="message" rows="4" placeholder="Tell us a little about your fleet or your question"></textarea>
+              <textarea name="message" rows="4" placeholder="Tell us about your fleet, site or project"></textarea>
             </label>
             <button type="submit" class="btn btn--green">Send message</button>
             <p class="contact-form__status" id="form-status" role="status" aria-live="polite"></p>
@@ -810,12 +826,13 @@
     <div class="footer__inner">
       <div>
         <div class="footer__brand-name">Gridicity</div>
-        <div class="footer__brand-product">Fleet Electrification Advisory</div>
-        <p class="footer__tagline">Independent, data-driven advice on fleet electrification and EV charging. We do not sell hardware, software, or energy contracts, so the advice is unbiased.</p>
+        <div class="footer__brand-product">Fleet electrification and grid connections</div>
+        <p class="footer__tagline">Independent advice on electric fleets, charging infrastructure and electricity network connections.</p>
       </div>
       <div class="footer__col">
         <h4>Services</h4>
         <ul>
+          <li><a href="#services">Grid connection research</a></li>
           <li><a href="#services">Electrification planning</a></li>
           <li><a href="#services">Infrastructure and charging strategy</a></li>
           <li><a href="#services">Charging analysis and optimisation</a></li>
@@ -824,6 +841,7 @@
       <div class="footer__col">
         <h4>Tools</h4>
         <ul>
+          <li><a href="https://grid.gridicity.co.uk/" target="_blank" rel="noopener">Grid Map</a></li>
           <li><a href="https://xyy2secu.projects.saasbrella.co/" target="_blank" rel="noopener">TCO Calculator</a></li>
           <li><a href="https://fuelorfuture.co.uk" target="_blank" rel="noopener">Fleet Converter</a></li>
         </ul>
@@ -832,7 +850,6 @@
         <h4>Company</h4>
         <ul>
           <li><a href="#why">Why Gridicity</a></li>
-          <li hidden data-map-link><a href="https://grid.gridicity.co.uk/" target="_blank" rel="noopener" aria-label="Grid Map (opens in a new tab)">Grid Map</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -864,13 +881,6 @@
   </div>
 
   <script>
-    // Only show the links when the dedicated Grid Map site is available.
-    const mapIcon = new Image();
-    mapIcon.onload = () => {
-      document.querySelectorAll('[data-map-link]').forEach(item => item.hidden = false);
-    };
-    mapIcon.src = 'https://grid.gridicity.co.uk/grid-map-icon.png';
-
     function toggleMobileNav() {
       const links = document.querySelector('.nav__links');
       const cta = document.querySelector('.nav__cta');
