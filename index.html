@@ -500,9 +500,15 @@
       .dashboard-section__inner { grid-template-columns: 1fr; }
       .dashboard-section__img { order: -1; }
     }
-    @media (max-width: 768px) {
+    [data-map-link][hidden] { display: none; }
+    @media (min-width: 1041px) and (max-width: 1120px) {
+      .nav__links { gap: 1rem; }
+    }
+    @media (max-width: 1040px) {
       .nav__links, .nav__cta { display: none; }
       .nav__hamburger { display: flex; }
+    }
+    @media (max-width: 768px) {
       .hero__stats { flex-direction: column; gap: 0; }
       .hero__stat:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border-10); }
       .bento { grid-template-columns: 1fr; }
@@ -582,6 +588,7 @@
           <li><a href="#services">Services</a></li>
           <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#why">Why Gridicity</a></li>
+          <li hidden data-map-link><a href="https://grid.gridicity.co.uk/" target="_blank" rel="noopener" aria-label="Grid Map (opens in a new tab)">Grid Map</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -825,6 +832,7 @@
         <h4>Company</h4>
         <ul>
           <li><a href="#why">Why Gridicity</a></li>
+          <li hidden data-map-link><a href="https://grid.gridicity.co.uk/" target="_blank" rel="noopener" aria-label="Grid Map (opens in a new tab)">Grid Map</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -856,6 +864,13 @@
   </div>
 
   <script>
+    // Only show the links when the dedicated Grid Map site is available.
+    const mapIcon = new Image();
+    mapIcon.onload = () => {
+      document.querySelectorAll('[data-map-link]').forEach(item => item.hidden = false);
+    };
+    mapIcon.src = 'https://grid.gridicity.co.uk/grid-map-icon.png';
+
     function toggleMobileNav() {
       const links = document.querySelector('.nav__links');
       const cta = document.querySelector('.nav__cta');
