@@ -185,6 +185,13 @@
       display: grid; grid-template-columns: 1fr 1fr;
       gap: 3rem; align-items: center;
     }
+    @media (min-width: 901px) {
+      .hero__inner {
+        align-items: start;
+        padding-top: clamp(2rem, 39rem - 51.5vw, 6rem);
+      }
+      .hero__title { text-box: trim-start cap alphabetic; }
+    }
     .hero__eyebrow {
       display: inline-flex; align-items: center; gap: 0.5rem;
       font-family: 'JetBrains Mono', monospace;
